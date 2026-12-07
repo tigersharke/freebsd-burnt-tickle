@@ -1,3 +1,3 @@
 This repo is intended to provide the contents of a FreeBSD ports tree leaf: /usr/ports/deskutils/burnt-tickle so that those who desire may obtain and build their own.  This will follow the releases of the upstream github repo with reasonably regular updates. This is an unofficial FreeBSD port, anyone who wishes to adopt it is welcome.
----
+
 >Burnt-tickle is a very low dependency GUIfied screenshot tool with simple annotation editing features. It is constructed with tcl/tk and adopts tkpath. The intent is for a useful screenshot application that does not require the enormous dependency collection of Qt, nor require any wayland extensions, an essentially pure X11 (xlibre) tool. The primary desire is for it to function within FVWM 3.x and beyond, although it may be perfectly useful elsewhere. The concept is drawn from flameshot 12.0.1 which was the last version before excess features and Qt6 issues ended its desirability.
