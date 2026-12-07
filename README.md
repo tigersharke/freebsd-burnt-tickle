@@ -1,0 +1,1 @@
+This repo is intended to provide the contents of a FreeBSD ports tree leaf: /usr/ports/deskutils/burnt-tickle so that those who desire may obtain and build their own.  This will follow the releases of the upstream github repo with reasonably regular updates. This is an unofficial FreeBSD port, anyone who wishes to adopt it is welcome.
