@@ -1,48 +1,56 @@
-PORTNAME=	burnt-tickle
+PORTNAME=			burnt-tickle
 DISTVERSIONPREFIX=	v
-DISTVERSION=	0.1.0
-CATEGORIES=	deskutils
-MASTER_SITES=	GH
+DISTVERSION=		0.1.2
+CATEGORIES=			deskutils
+MASTER_SITES=		GH
+DISTFILES+=			tk${TK_DISTVERSION}-src.tar.gz:tksrc
 
-MAINTAINER=	your@email
-COMMENT=	Lightweight screenshot annotation tool in Tcl/Tk
-WWW=		https://github.com/tigersharke/burnt-tickle
+MAINTAINER=		you@example.com
+COMMENT=		Lightweight screenshot annotation tool in Tcl/Tk
+WWW=			https://github.com/tigersharke/burnt-tickle
 
-LICENSE=	BSD2CLAUSE
+LICENSE=		BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
-# Build tkpath against Tk private headers
-#BUILD_DEPENDS=	${LOCALBASE}/lib/tclConfig.sh:lang/tcl \
-#		${LOCALBASE}/lib/tkConfig.sh:x11-toolkits/tk
-# Runtime
 RUN_DEPENDS=	import:graphics/ImageMagick7 \
-		scrot:graphics/scrot
-#		tclsh:lang/tcl \
-#		wish:x11-toolkits/tk \
-# Tk source for tkInt.h – common pattern:
-# extract an extra distfile of tk sources, or depend on a build-only source
+				scrot:graphics/scrot
 
-USES=		tk:90 gmake
-USE_GITHUB=	yes
-GH_ACCOUNT=	tigersharke
+USES=			tk:90 gmake
+USE_GITHUB=		yes
+GH_ACCOUNT=		tigersharke
 
-#WRKSRC=		${WRKDIR}/${PORTNAME}-${DISTVERSION}
+# Second distfile: Tk sources for tkInt.h (version must match USES=tk)
+TK_DISTVERSION=	9.1.0
 
-# Build vendored tkpath only; app is pure Tcl
+# After extract, Tk sources live here (name may be tk9.1.0)
+TK_SRC=			${WRKDIR}/tk${TK_DISTVERSION}
+
 do-build:
-	cd ${WRKSRC}/vendor/tkpath && \
-	  ${SETENV} ${CONFIGURE_ENV} \
-	  ./configure --with-tcl=${TCL_LIBDIR} --with-tk=${TK_LIBDIR} \
-	    --prefix=${PREFIX} \
-	    CPPFLAGS="-I${TK_SRC}/generic -I${TK_SRC}/unix" && \
-	  ${MAKE_CMD}
+	cd ${WRKSRC} && ${SETENV} \
+		TK_SRC=${TK_SRC} \
+		TCL_CONFIG_DIR=${TCL_LIBDIR} \
+		TK_CONFIG_DIR=${TK_LIBDIR} \
+		${TCLSH} scripts/build-tkpath.tcl
 
 do-install:
-	${MKDIR} ${STAGEDIR}${PREFIX}/lib/burnt-tickle
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath
-	# install tkpath .so + pkgIndex + library/tkpath.tcl
-	# install src/burnt.tcl as burnt-tickle or libexec script
-	${INSTALL_SCRIPT} ${WRKSRC}/files/burnt-tickle.in \
-	  ${STAGEDIR}${PREFIX}/bin/burnt-tickle
+	${INSTALL_DATA} ${WRKSRC}/src/burnt.tcl \
+		${STAGEDIR}${PREFIX}/lib/burnt-tickle/burnt.tcl
+	cd ${WRKSRC}/vendor/tkpath && \
+	  for so in libtcl9tkpath*.so libtkpath*.so; do \
+	    if [ -f $${so} ]; then \
+	      ${INSTALL_LIB} $${so} \
+	        ${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath/; \
+	    fi; \
+	  done
+	${INSTALL_DATA} ${WRKSRC}/vendor/tkpath/pkgIndex.tcl \
+		${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath/
+	${INSTALL_DATA} ${WRKSRC}/vendor/tkpath/library/tkpath.tcl \
+		${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath/tkpath.tcl
+	${SED} -e 's|%%PREFIX%%|${PREFIX}|g' \
+	       -e 's|%%TCLSH%%|${TCLSH}|g' \
+		${FILESDIR}/burnt-tickle.in > ${WRKDIR}/burnt-tickle
+	${INSTALL_SCRIPT} ${WRKDIR}/burnt-tickle \
+		${STAGEDIR}${PREFIX}/bin/burnt-tickle
 
 .include <bsd.port.mk>

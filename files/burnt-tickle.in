@@ -1,0 +1,6 @@
+#!/bin/sh
+# Burnt Tickle launcher
+PREFIX="%%PREFIX%%"
+TCLSH="%%TCLSH%%"
+export TCLLIBPATH="${PREFIX}/lib/burnt-tickle/vendor/tkpath${TCLLIBPATH:+ $TCLLIBPATH}"
+exec "${TCLSH}" "${PREFIX}/lib/burnt-tickle/burnt.tcl" "$@"
