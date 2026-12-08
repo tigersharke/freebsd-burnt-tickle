@@ -1,0 +1,4 @@
+Burnt Tickle is a lightweight screenshot capture and annotation tool
+written in Tcl/Tk with tkpath. It targets X11 (including FVWM), with
+fullscreen and region capture, basic shapes, highlights, and text,
+and PNG export. It avoids Qt and large desktop stacks.
