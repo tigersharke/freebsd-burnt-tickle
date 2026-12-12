@@ -1,6 +1,6 @@
 PORTNAME=			burnt-tickle
 DISTVERSIONPREFIX=	v
-DISTVERSION=		0.1.7
+DISTVERSION=		0.1.9
 CATEGORIES=			deskutils
 MASTER_SITES=		GH
 DISTFILES+=			tk${TK_DISTVERSION}-src.tar.gz:tksrc
@@ -34,8 +34,11 @@ do-build:
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/burnt-tickle
 	${INSTALL_DATA} ${WRKSRC}/src/burnt.tcl \
 		${STAGEDIR}${PREFIX}/lib/burnt-tickle/burnt.tcl
+	${INSTALL_DATA} ${WRKSRC}/share/burnt-tickle.conf.example \
+		${STAGEDIR}${PREFIX}/share/burnt-tickle/burnt-tickle.conf.example
 	cd ${WRKSRC}/vendor/tkpath && \
 	  for so in libtcl9tkpath*.so libtkpath*.so; do \
 	    if [ -f $${so} ]; then \

@@ -3,3 +3,4 @@ lib/burnt-tickle/burnt.tcl
 lib/burnt-tickle/vendor/tkpath/libtkpath0.4.4.so
 lib/burnt-tickle/vendor/tkpath/pkgIndex.tcl
 lib/burnt-tickle/vendor/tkpath/tkpath.tcl
+%%DATADIR%%/burnt-tickle.conf.example
