@@ -16,7 +16,8 @@ RUN_DEPENDS=	import:graphics/ImageMagick7 \
 				scrot:graphics/scrot \
 				slop:x11/slop
 
-USES=			tk:90 gmake
+USES=			tk:91 gmake gnome
+USE_GNOME=		cairo
 USE_GITHUB=		yes
 GH_ACCOUNT=		tigersharke
 

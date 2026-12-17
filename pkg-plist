@@ -1,6 +1,6 @@
 bin/burnt-tickle
 lib/burnt-tickle/burnt.tcl
-lib/burnt-tickle/vendor/tkpath/libtkpath0.4.4.so
+lib/burnt-tickle/vendor/tkpath/lib%%TCL_PKG_LIB_PREFIX%%tkpath0.4.4.so
 lib/burnt-tickle/vendor/tkpath/pkgIndex.tcl
 lib/burnt-tickle/vendor/tkpath/tkpath.tcl
 share/applications/burnt-tickle.desktop
