@@ -1,6 +1,6 @@
 PORTNAME=			burnt-tickle
 DISTVERSIONPREFIX=	v
-DISTVERSION=		0.2.0
+DISTVERSION=		0.2.1
 CATEGORIES=			deskutils
 MASTER_SITES=		GH
 DISTFILES+=			tk${TK_DISTVERSION}-src.tar.gz:tksrc
@@ -13,7 +13,8 @@ LICENSE=		BSD2CLAUSE
 LICENSE_FILE=	${WRKSRC}/LICENSE
 
 RUN_DEPENDS=	import:graphics/ImageMagick7 \
-				scrot:graphics/scrot
+				scrot:graphics/scrot \
+				slop:x11/slop
 
 USES=			tk:90 gmake
 USE_GITHUB=		yes
@@ -55,5 +56,8 @@ do-install:
 		${FILESDIR}/burnt-tickle.in > ${WRKDIR}/burnt-tickle
 	${INSTALL_SCRIPT} ${WRKDIR}/burnt-tickle \
 		${STAGEDIR}${PREFIX}/bin/burnt-tickle
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/applications
+	${INSTALL_DATA} ${WRKSRC}/share/applications/burnt-tickle.desktop \
+		${STAGEDIR}${PREFIX}/share/applications/
 
 .include <bsd.port.mk>
