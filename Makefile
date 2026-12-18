@@ -1,6 +1,6 @@
 PORTNAME=			burnt-tickle
 DISTVERSIONPREFIX=	v
-DISTVERSION=		0.2.1
+DISTVERSION=		0.2.2
 CATEGORIES=			deskutils
 MASTER_SITES=		GH
 DISTFILES+=			tk${TK_DISTVERSION}-src.tar.gz:tksrc
@@ -33,9 +33,12 @@ do-build:
 		TCL_CONFIG_DIR=${TCL_LIBDIR} \
 		TK_CONFIG_DIR=${TK_LIBDIR} \
 		${TCLSH} scripts/build-tkpath.tcl
+	# Vendored xrectsel (gvalkov); binary for geometry fallback
+	cd ${WRKSRC}/vendor/xrectsel && ${MAKE_CMD} all
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath
+	${MKDIR} ${STAGEDIR}${PREFIX}/lib/burnt-tickle/bin
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/burnt-tickle
 	${INSTALL_DATA} ${WRKSRC}/src/burnt.tcl \
 		${STAGEDIR}${PREFIX}/lib/burnt-tickle/burnt.tcl
@@ -52,6 +55,8 @@ do-install:
 		${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath/
 	${INSTALL_DATA} ${WRKSRC}/vendor/tkpath/library/tkpath.tcl \
 		${STAGEDIR}${PREFIX}/lib/burnt-tickle/vendor/tkpath/tkpath.tcl
+	${INSTALL_PROGRAM} ${WRKSRC}/vendor/xrectsel/xrectsel \
+		${STAGEDIR}${PREFIX}/lib/burnt-tickle/bin/xrectsel
 	${SED} -e 's|%%PREFIX%%|${PREFIX}|g' \
 	       -e 's|%%TCLSH%%|${TCLSH}|g' \
 		${FILESDIR}/burnt-tickle.in > ${WRKDIR}/burnt-tickle
