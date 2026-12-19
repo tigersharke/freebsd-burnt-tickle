@@ -1,5 +1,5 @@
-TIMESTAMP = 1797648050
+TIMESTAMP = 1797670335
 SHA256 (tk9.1.0-src.tar.gz) = 772ce7a97c07c2db4c957c93af7ab4dff4bd3037772836b6afbcd0974023b3d6
 SIZE (tk9.1.0-src.tar.gz) = 4948504
-SHA256 (tigersharke-burnt-tickle-v0.2.3_GH0.tar.gz) = 2d221a6ca1b5f3de85df9ccb545f6d763951a3108f9f15cc80ec3498f65739f8
-SIZE (tigersharke-burnt-tickle-v0.2.3_GH0.tar.gz) = 961806
+SHA256 (tigersharke-burnt-tickle-v0.2.4_GH0.tar.gz) = f86a4f693b9896b80799ea7f39c7421c24d837c0b944b6684bd88a3b9805d924
+SIZE (tigersharke-burnt-tickle-v0.2.4_GH0.tar.gz) = 963102
